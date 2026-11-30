@@ -14,6 +14,10 @@ public:
     // Address: 0x024C1B04
     FieldGameData();
 
+    // Stores the map node index and course-enter checkpoint bytes used when quitting back to the world map.
+    // Address: 0x024BADF4
+    void setCheckPoint(s32 index, u8 byteC, u8 byteE, u32 field8, u8 world, u8 course, u8 fileNo, u8 nextGotoNo, const u8* glyphs);
+
     FieldPlayerData& getPlayerData(s32 index)
     {
         return mPlayerData[index];
