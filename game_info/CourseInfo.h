@@ -23,6 +23,10 @@ public:
     u32 getAreaNo() const { return mCourseNow.area_no; }
     u32 getSceneEnterType() const { return mCourseNow.scene_enter_type; }
 
+    // Resets mCourseNow and mCourseNext to their default values.
+    // Address: 0x024D2904
+    void reset();
+
     // Address: 0x024D293C
     void setNextWorldNo(u8);
     // Address: 0x024D2954
