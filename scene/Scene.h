@@ -72,6 +72,7 @@ public:
     // Address: 0x02994164
     bool setNextScene(sead::TaskBase* p_src_task, const sead::TaskClassID& next_scene, u32 fader_info = FaderInfo::make(0, 0), u32 snd_param_unused = 0);
 
+    // Sets CourseInfo next world and course, queues CourseTask via setNextScene, then fills next file, goto, and enter-type from the FieldGame checkpoint when it matches.
     // Address: 0x029941D0
     bool setCourse_Story(sead::TaskBase* p_src_task, s32 world_no, s32 course_no);
 
