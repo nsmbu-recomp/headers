@@ -18,6 +18,10 @@ public:
     // Address: 0x024BADF4
     void setCheckPoint(s32 index, u8 byteC, u8 byteE, u32 field8, u8 world, u8 course, u8 fileNo, u8 nextGotoNo, const u8* glyphs);
 
+    // Resets player coins, then configures map-entry checkpoint bytes and CourseInfo next-course fields from the saved game mode.
+    // Address: 0x024C2230
+    void sub_024C2230(FieldGameMode::Mode mode);
+
     FieldPlayerData& getPlayerData(s32 index)
     {
         return mPlayerData[index];
