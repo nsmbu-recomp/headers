@@ -81,6 +81,11 @@ public:
     // Address: 0x029D7648
     void applySaveFile(u8 file);
 
+    // Fresh-file write-back: copies default FieldGameData into the live instance, sets Challenge mode,
+    // resets CourseInfo, then writes that state into all three save-file records.
+    // Address: 0x029D7CC8
+    void writeBackAppliedSave();
+
     void startSaveGame()
     {
         startSaveGame(mpSavedata->header.last_file);
