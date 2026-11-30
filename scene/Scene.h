@@ -68,6 +68,7 @@ public:
     // Address: 0x02993D68
     Scene();
 
+    // Queues the next scene when the fader is idle; on success dispatches scene-change sound for the target factory.
     // Address: 0x02994164
     bool setNextScene(sead::TaskBase* p_src_task, const sead::TaskClassID& next_scene, u32 fader_info = FaderInfo::make(0, 0), u32 snd_param_unused = 0);
 
