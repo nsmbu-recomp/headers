@@ -76,6 +76,11 @@ public:
     // Address: 0x029D714C
     void setLastFile(u8 file);
 
+    // Applies the chosen per-file save record onto FieldGameData and MainGame.
+    // When the backup record flag is set, that copy is preferred over the main record.
+    // Address: 0x029D7648
+    void applySaveFile(u8 file);
+
     void startSaveGame()
     {
         startSaveGame(mpSavedata->header.last_file);
