@@ -72,6 +72,10 @@ public:
     void startSaveGame(u8 file);
     void startQuickSaveGame(u8 file);
 
+    // Stores the selected save file index in SaveData::header.last_file.
+    // Address: 0x029D714C
+    void setLastFile(u8 file);
+
     void startSaveGame()
     {
         startSaveGame(mpSavedata->header.last_file);
