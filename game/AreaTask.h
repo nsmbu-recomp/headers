@@ -29,6 +29,7 @@ public:
     // Address: 0x024B5B20
     void setLoopType();
 
+    // Sets the directed-open map seed flag for directed course return.
     // Address: 0x024B814C
     void setCourseOut();
 
