@@ -7,7 +7,7 @@ namespace sead
 class Heap;
 }
 
-class CourseSelectParallelExecuter  // vtbl Address: 0x10058B98 at +0x4020
+class CourseSelectParallelExecuter  // vtbl Address: 0x10048B98 at +0x4020
 {
 public:
     // Address: 0x02206634
