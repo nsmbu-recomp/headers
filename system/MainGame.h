@@ -105,3 +105,7 @@ protected:
     u32                 _21dfc[(0x21E18 - 0x21DFC) / sizeof(u32)];
 };
 static_assert(sizeof(MainGame) == 0x21E18);
+
+// Copies per-file save record player, Mii, and progress fields into live MainGame state.
+// Address: 0x029CF590
+void copySaveRecordIntoMainGame(u8* record);
