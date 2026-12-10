@@ -39,6 +39,10 @@ public:
         return mCoinNum;
     }
 
+    // Reorders player entries so each slot character (+0x0C) matches the four save-record bytes.
+    // Address: 0x024C1FC4
+    void sub_024C1FC4(u8 record_10, u8 record_11, u8 record_12, u8 record_13);
+
     // Stores the field-wide coin total at +0x134.
     // Address: 0x024C203C
     void setCoinNum(s32 num);
