@@ -10,6 +10,10 @@ bool sub_024D384C(u32 course_no);
 // Address: 0x024D3890
 bool sub_024D3890(u32 course_no);
 
+// Returns true when course_no equals 0x28.
+// Address: 0x024D3918
+bool sub_024D3918(u32 course_no);
+
 class CourseInfo
 {
     // createInstance()                             Address: 0x024D2884
