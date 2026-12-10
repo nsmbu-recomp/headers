@@ -39,6 +39,10 @@ public:
         return mCoinNum;
     }
 
+    // Stores the field-wide coin total at +0x134.
+    // Address: 0x024C203C
+    void setCoinNum(s32 num);
+
     const FieldGameMode& getGameMode() const
     {
         return mGameMode;
