@@ -69,6 +69,7 @@ public:
     // Address: 0x024D3928
     bool isStaffCredit() const;
 
+    // Loads the course byte at guest +0x11 and applies the equality check at 0x024D3930.
     // Address: 0x024D3940
     bool isTitle() const;
 
