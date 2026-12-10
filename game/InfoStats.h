@@ -2,6 +2,10 @@
 
 #include <basis/seadTypes.h>
 
+// Allocates or zero-clears the 0x38-byte InfoStats block; returns the block pointer or null.
+// Address: 0x024C41B4
+u32 sub_024C41B4(void* storage);
+
 class InfoStats
 {
 public:
