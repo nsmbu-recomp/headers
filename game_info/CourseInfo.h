@@ -42,6 +42,10 @@ public:
     // Address: 0x024D29A4
     void copyNextWorldNoAndCourseNo();
 
+    // Loads the course byte at guest +0x11 and applies the band check at 0x024D384C.
+    // Address: 0x024D3888
+    bool sub_024D3888() const;
+
     // Address: 0x024D3910
     bool isShortPlay() const;
 
