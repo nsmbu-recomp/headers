@@ -43,6 +43,10 @@ public:
     // Address: 0x024C1DF0
     s32 sub_024C1DF0(u32 character);
 
+    // Swaps two player slot records at +0x14 (stride 0x48); indices >= 4 use slot 0.
+    // Address: 0x024C1E8C
+    void sub_024C1E8C(s32 dest_index, s32 src_index);
+
     // For each save-record character word, finds the matching player slot and swaps it into position i.
     // Address: 0x024C1F50
     void sub_024C1F50(void* record_character_words);
