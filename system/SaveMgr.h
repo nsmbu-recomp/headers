@@ -90,6 +90,10 @@ public:
     // Address: 0x029D7648
     void applySaveFile(u8 file);
 
+    // Seeds each player slot character id (+0x0C) and color id (+0x10) from the default rodata tables.
+    // Address: 0x029D7200
+    void writeDefaultPlayerCharacterTables(void* field_game_data);
+
     // Clamps per-file save record fields to valid ranges; returns immediately when the exists flag is clear.
     // Address: 0x029D727C
     void sanitizeRecord(u8* record);
