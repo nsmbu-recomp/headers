@@ -90,6 +90,10 @@ public:
     // Address: 0x029D7648
     void applySaveFile(u8 file);
 
+    // Clamps per-file save record fields to valid ranges; returns immediately when the exists flag is clear.
+    // Address: 0x029D727C
+    void sanitizeRecord(u8* record);
+
 protected:
     sead::DelegateThread*   mpDelegateThread;
     Status                  mStatus;
