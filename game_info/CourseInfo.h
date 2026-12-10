@@ -58,6 +58,10 @@ public:
     // Address: 0x024D29A4
     void copyNextWorldNoAndCourseNo();
 
+    // Resolves CourseData for the next save file, picks next goto when still 0xFF, and copies next file/goto into now.
+    // Address: 0x024D29B8
+    void applyNextFileGotoFromCourseData();
+
     // Loads the course byte at guest +0x11 and applies the band check at 0x024D384C.
     // Address: 0x024D3888
     bool sub_024D3888() const;
