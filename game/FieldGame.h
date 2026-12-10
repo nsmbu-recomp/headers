@@ -58,6 +58,10 @@ public:
     // Address: 0x024BADCC
     s32 getCheckPointIndexIfMatches(s32 world_no, s32 course_no) const;
 
+    // Clears checkpoint index, world/course/goto bytes, and banner digits.
+    // Address: 0x024BAD4C
+    void clearCheckPoint();
+
     // Fills CourseInfo next map-entry fields from checkpoint state and game mode.
     // Address: 0x024C2230
     void sub_024C2230(u32 mode_unused);
