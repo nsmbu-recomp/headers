@@ -2,8 +2,6 @@
 
 #include <framework/seadTaskID.h>
 #include <heap/seadDisposer.h>
-#include <math/seadVector.h>
-#include <prim/seadDelegateEventSlot.h>
 
 class Fader;
 
@@ -18,6 +16,21 @@ class Scene
     SEAD_SINGLETON_DISPOSER(Scene)
 
 public:
+    // Layout-compatible with sead::Vector3f for host decomp builds.
+    struct FadeCenter
+    {
+        f32 x;
+        f32 y;
+        f32 z;
+
+        void set(f32 x_, f32 y_, f32 z_)
+        {
+            x = x_;
+            y = y_;
+            z = z_;
+        }
+    };
+
     class FaderInfo
     {
     public:
@@ -69,7 +82,7 @@ public:
     Scene();
 
     // Address: 0x02994164
-    bool setNextScene(sead::TaskBase* p_src_task, const sead::TaskClassID& next_scene, u32 fader_info = FaderInfo::make(0, 0), u32 snd_param_unused = 0);
+    bool setNextScene(sead::TaskBase* p_src_task, const sead::TaskClassID* next_scene, u32 fader_info = FaderInfo::make(0, 0), u32 snd_param_unused = 0);
 
     // Address: 0x029941D0
     bool setCourse_Story(sead::TaskBase* p_src_task, s32 world_no, s32 course_no);
@@ -97,18 +110,18 @@ public:
         return mFaderInfo;
     }
 
-    sead::Vector3f& getFadeCenter()
+    FadeCenter& getFadeCenter()
     {
         return mFadeCenter;
     }
 
-    const sead::Vector3f& getFadeCenter() const
+    const FadeCenter& getFadeCenter() const
     {
         return mFadeCenter;
     }
 
 protected:
-    sead::DelegateEvent<sead::TaskBase*>::Slot  mCreateCallback;
+    u8                                          mCreateCallback[0x4C];
     sead::TaskClassID                           mOldScene;
     sead::TaskClassID                           mNowScene;
     sead::TaskClassID                           mNextScene;
@@ -116,7 +129,7 @@ protected:
     Fader*                                      mpFader;
     u32                                         mFaderInfo;
     u8                                          _70;
-    sead::Vector3f                              mFadeCenter;
+    FadeCenter                                  mFadeCenter;
     u32                                         _80;
 };
 static_assert(sizeof(Scene) == 0x84);
