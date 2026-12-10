@@ -1,7 +1,11 @@
 #pragma once
 
 #include <heap/seadDisposer.h>
-#include <thread/seadDelegateThread.h>
+
+namespace sead
+{
+class DelegateThread;
+}
 
 struct SaveData
 {
@@ -81,6 +85,10 @@ public:
     {
         startQuickSaveGame(mpSavedata->header.last_file);
     }
+
+    // Applies the chosen per-file save record into live FieldGameData and MainGame state.
+    // Address: 0x029D7648
+    void applySaveFile(u8 file);
 
 protected:
     sead::DelegateThread*   mpDelegateThread;
