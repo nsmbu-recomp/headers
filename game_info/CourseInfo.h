@@ -61,6 +61,7 @@ public:
     // Address: 0x024D3910
     bool isShortPlay() const;
 
+    // Loads the course byte at guest +0x11 and applies the equality check at 0x024D3918.
     // Address: 0x024D3928
     bool isStaffCredit() const;
 
