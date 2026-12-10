@@ -14,6 +14,10 @@ class TaskBase;
 // Address: 0x0299477C
 bool sub_0299477C(Scene* scene, sead::TaskBase* p_src_task, const sead::TaskClassID* next_scene, u32 fader_info);
 
+// Dispatches the queued next scene through the task manager and per-scene audio hooks.
+// Address: 0x02029B9C
+void sub_02029B9C(const sead::TaskClassID* next_scene, u32 snd_param_unused);
+
 class Scene
 {
     // createInstance()                             Address: 0x02993E68
