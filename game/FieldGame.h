@@ -39,6 +39,10 @@ public:
         return mCoinNum;
     }
 
+    // Scans player slots (+0x14, stride 0x48) for a matching character word at +0x0C; returns the index or -1.
+    // Address: 0x024C1DF0
+    s32 sub_024C1DF0(u32 character);
+
     // For each save-record character word, finds the matching player slot and swaps it into position i.
     // Address: 0x024C1F50
     void sub_024C1F50(void* record_character_words);
