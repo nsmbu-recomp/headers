@@ -50,6 +50,10 @@ public:
     // Address: 0x024D3888
     bool sub_024D3888() const;
 
+    // Loads the course byte at guest +0x11 and applies the equality check at 0x024D3890.
+    // Address: 0x024D38B4
+    bool sub_024D38B4() const;
+
     // Address: 0x024D3910
     bool isShortPlay() const;
 
