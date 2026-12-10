@@ -39,6 +39,10 @@ public:
         return mCoinNum;
     }
 
+    // For each save-record character word, finds the matching player slot and swaps it into position i.
+    // Address: 0x024C1F50
+    void sub_024C1F50(void* record_character_words);
+
     // Reorders player entries so each slot character (+0x0C) matches the four save-record bytes.
     // Address: 0x024C1FC4
     void sub_024C1FC4(u8 record_10, u8 record_11, u8 record_12, u8 record_13);
