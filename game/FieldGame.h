@@ -43,6 +43,10 @@ public:
     // Address: 0x024C203C
     void setCoinNum(s32 num);
 
+    // Clears each player coin count at guest offset +0x30 within every player slot.
+    // Address: 0x024C2044
+    void clearAllPlayerCoinNums();
+
     const FieldGameMode& getGameMode() const
     {
         return mGameMode;
