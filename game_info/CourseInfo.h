@@ -34,6 +34,14 @@ public:
     // Address: 0x024D299C
     void setNextSceneEnterType(u32);
 
+    // Clears now and next course fields to constructor defaults.
+    // Address: 0x024D2904
+    void reset();
+
+    // Copies next world and course into now before the course resource pack is chosen.
+    // Address: 0x024D29A4
+    void copyNextWorldNoAndCourseNo();
+
     // Address: 0x024D3910
     bool isShortPlay() const;
 
