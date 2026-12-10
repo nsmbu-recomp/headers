@@ -54,6 +54,14 @@ public:
         return mStatsData;
     }
 
+    // Compares checkpoint world and course bytes with the given pair.
+    // Address: 0x024BADCC
+    s32 getCheckPointIndexIfMatches(s32 world_no, s32 course_no) const;
+
+    // Fills CourseInfo next map-entry fields from checkpoint state and game mode.
+    // Address: 0x024C2230
+    void sub_024C2230(u32 mode_unused);
+
 private:
     u32                 mCheckPoint[0x14 / sizeof(u32)];    // TODO: CheckPoint
     sead::SafeArray<
