@@ -2,6 +2,10 @@
 
 #include <heap/seadDisposer.h>
 
+// Returns true when course_no is below 0x1F or in the range 0x2E–0x35.
+// Address: 0x024D384C
+bool sub_024D384C(u32 course_no);
+
 class CourseInfo
 {
     // createInstance()                             Address: 0x024D2884
