@@ -1,5 +1,14 @@
 #pragma once
 
+#ifdef NSMBU_COURSETASK_BODY
+
+class CourseTask {
+public:
+    virtual void prepare();
+};
+
+#else
+
 #include <game/FieldGame.h>
 
 #include <framework/seadCalculateTask.h>
@@ -17,7 +26,7 @@ class CourseTask : public sead::CalculateTask   // vtbl Address: 0x100B734C
 
 public:
     static FieldGameData& getActiveGameData()
-    { 
+    {
         return
             (instance() != nullptr)
                 ? *instance()->getGameData()
@@ -29,6 +38,10 @@ public:
     CourseTask(const sead::TaskConstructArg& arg);
     // Address: 0x024BC950
     virtual ~CourseTask();
+
+    // Course setup after construction: copies save and course info, loads the pack, and spins up course managers.
+    // Address: 0x024BD86C
+    virtual void prepare();
 
     // Address: 0x024C01DC
     void setSubjectClear();
@@ -86,3 +99,5 @@ private:
     u32             _308[(0x5A4 - 0x308) / sizeof(u32)];
 };
 static_assert(sizeof(CourseTask) == 0x5A4);
+
+#endif
