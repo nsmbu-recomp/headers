@@ -4,6 +4,15 @@
 #include <heap/seadDisposer.h>
 
 class Fader;
+class Scene;
+
+namespace sead {
+class TaskBase;
+}
+
+// Validates transition rules and records the next scene on the task manager.
+// Address: 0x0299477C
+bool sub_0299477C(Scene* scene, sead::TaskBase* p_src_task, const sead::TaskClassID* next_scene, u32 fader_info);
 
 class Scene
 {
