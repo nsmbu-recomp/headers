@@ -106,6 +106,10 @@ protected:
 };
 static_assert(sizeof(MainGame) == 0x21E18);
 
+// Resets live MainGame run state to new-game defaults when applying an empty save record.
+// Address: 0x029CF2D0
+void resetMainGameRunState();
+
 // Copies per-file save record player, Mii, and progress fields into live MainGame state.
 // Address: 0x029CF590
 void copySaveRecordIntoMainGame(u8* record);
