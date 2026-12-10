@@ -62,6 +62,11 @@ public:
     // Address: 0x024BAD4C
     void clearCheckPoint();
 
+    // Stores checkpoint index, map bytes, per-slot bytes at +0x0C/+0x0E, and three banner digits.
+    // Address: 0x024BADF4
+    void setCheckPoint(s32 index, u8 entry_c, u8 entry_e, u32 word_at_8, u8 world, u8 course, u8 file,
+                       u32 goto_no, const u8* banner);
+
     // Fills CourseInfo next map-entry fields from checkpoint state and game mode.
     // Address: 0x024C2230
     void sub_024C2230(u32 mode_unused);
