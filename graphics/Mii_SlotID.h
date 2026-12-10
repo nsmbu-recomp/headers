@@ -19,9 +19,13 @@ public:
 
 public:
     SlotID()
+#if defined(NSMBU_DECOMP_GUEST_CTORS)
+        = default;
+#else
     {
         setValue(cSource_Num, 0);
     }
+#endif
 
     SlotID(u32 value)
     {

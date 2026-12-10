@@ -9,9 +9,13 @@ class Bitfield
 {
 public:
     Bitfield()
+#if defined(NSMBU_DECOMP_GUEST_CTORS)
+        = default;
+#else
     {
         reset();
     }
+#endif
 
     void copy(const Bitfield<BitNum>& rhs)
     {
