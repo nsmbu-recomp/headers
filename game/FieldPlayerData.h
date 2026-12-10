@@ -4,6 +4,10 @@
 #include <player/PlayerEnum.h>
 #include <utility/Bitfield.h>
 
+// Default-initializes a 0x48-byte field player slot; allocates when storage is null.
+// Address: 0x024C27B8
+u32 sub_024C27B8(void* storage);
+
 struct FieldPlayerData
 {
     bool            is_entry;
