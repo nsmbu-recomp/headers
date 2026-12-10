@@ -50,6 +50,8 @@ public:
     ResMgr();
 
 public:
+    // Loads the outer course resource SZS for level_name, populates inner archives, and tracks the course archive on this heap.
+    // Address: 0x029D3150
     bool loadCourseResPack(const sead::SafeString& level_name, sead::Heap* heap);
 
     bool isCourseArchiveResLoaded() const
