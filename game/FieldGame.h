@@ -8,6 +8,10 @@
 #include <container/seadSafeArray.h>
 #include <heap/seadDisposer.h>
 
+// Allocates or clears the 0x14-byte checkpoint block; returns the block pointer or null.
+// Address: 0x024BAC50
+u32 sub_024BAC50(void* storage);
+
 class FieldGameData
 {
 public:
